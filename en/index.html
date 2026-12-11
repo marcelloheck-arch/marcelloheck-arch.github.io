@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcelo Heck · AI agents and automation for customer service</title>
+<meta name="description" content="AI agents on WhatsApp, automated reminders, dashboards and automations for clinics and businesses. Real case: Cardiocenter Clinic, 3,700+ patients served by the agent.">
+<meta property="og:title" content="Marcelo Heck · AI agents and automation for customer service">
+<meta property="og:description" content="Projects, architecture and stack: AI agent on WhatsApp, reminders, dashboards and automations. Cardiocenter Clinic case: 3,700+ patients served, 84% reminder reply rate.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://marcelloheck-arch.github.io/img/og-portfolio.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Marcelo Heck: AI agents and automation for WhatsApp customer service">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marcelloheck-arch.github.io/img/og-portfolio.png">
+<meta property="og:url" content="https://marcelloheck-arch.github.io/en/">
+<link rel="canonical" href="https://marcelloheck-arch.github.io/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://marcelloheck-arch.github.io/">
+<link rel="alternate" hreflang="en" href="https://marcelloheck-arch.github.io/en/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --tinta: #0E1B2B;
+  --tinta-2: #1C2B3D;
+  --texto: #1E2A36;
+  --suave: #5C6B78;
+  --fundo: #F6F7F4;
+  --branco: #FFFFFF;
+  --borda: #E3E7E2;
+  --verde: #129B6A;
+  --verde-escuro: #0C7A53;
+  --verde-claro: #E3F5EC;
+  --azul: #1769AA;
+  --raio: 16px;
+  --sombra: 0 1px 2px rgba(14,27,43,.05), 0 8px 24px rgba(14,27,43,.06);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--fundo); color: var(--texto); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.num { font-variant-numeric: tabular-nums; }
+svg.ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(246,247,244,.88); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav.rolou { border-bottom-color: var(--borda); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -.2px; text-decoration: none; }
+.logo b { width: 34px; height: 34px; border-radius: 10px; background: var(--tinta); color: #fff; display: grid; place-items: center; font-size: 13px; letter-spacing: .5px; }
+.nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 500; }
+.nav-links a { text-decoration: none; color: var(--suave); }
+.nav-links a:hover { color: var(--texto); }
+.nav-links a.btn-verde, .nav-links a.btn-verde:hover { color: #fff; }
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14.5px; border-radius: 12px; padding: 12px 20px; transition: transform .15s, background .15s, box-shadow .15s; border: 0; cursor: pointer; }
+.btn:hover { transform: translateY(-1px); }
+.btn-verde { background: var(--verde); color: #fff; box-shadow: 0 6px 18px rgba(18,155,106,.28); }
+.btn-verde:hover { background: var(--verde-escuro); }
+.btn-linha { background: var(--branco); color: var(--texto); border: 1px solid var(--borda); }
+.nav .btn { padding: 9px 16px; font-size: 13.5px; }
+
+/* HERO */
+.hero { padding: 64px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.selo { display: inline-flex; align-items: center; gap: 8px; background: var(--verde-claro); color: var(--verde-escuro); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 99px; margin-bottom: 18px; }
+.selo i { width: 7px; height: 7px; border-radius: 50%; background: var(--verde); }
+h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -1.4px; font-weight: 800; color: var(--tinta); }
+h1 em { font-style: normal; color: var(--verde); }
+.hero p.lead { font-size: 18px; color: var(--suave); margin: 20px 0 28px; max-width: 540px; }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-nota { font-size: 13px; color: var(--suave); margin-top: 18px; }
+
+/* conversa demonstrativa */
+.celular { background: var(--tinta); border-radius: 30px; padding: 12px; box-shadow: 0 30px 60px rgba(14,27,43,.25); max-width: 360px; margin-left: auto; width: 100%; }
+.tela { background: #ECE5DD; border-radius: 20px; overflow: hidden; }
+.tela-topo { background: #075E54; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.tela-topo .av { width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #D9524F; display: grid; place-items: center; }
+.tela-topo strong { font-size: 14px; display: block; line-height: 1.2; }
+.tela-topo span { font-size: 11.5px; opacity: .8; }
+.msgs { padding: 14px 12px 16px; display: flex; flex-direction: column; gap: 7px; min-height: 380px; }
+.m { max-width: 82%; padding: 7px 10px 6px; border-radius: 10px; font-size: 13px; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.08); white-space: pre-line; opacity: 0; transform: translateY(6px); animation: entra .4s forwards; }
+.m small { display: block; text-align: right; font-size: 10px; color: #8696A0; margin-top: 2px; }
+.m.p { align-self: flex-end; background: #D9FDD3; }
+.m.a { align-self: flex-start; background: #fff; }
+@keyframes entra { to { opacity: 1; transform: none; } }
+
+/* SEÇÕES */
+section { padding: 72px 0; }
+.rotulo { font-size: 13px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--verde); margin-bottom: 10px; }
+h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.8px; font-weight: 800; color: var(--tinta); max-width: 720px; }
+.sub { color: var(--suave); font-size: 16.5px; margin-top: 12px; max-width: 680px; }
+
+/* NÚMEROS */
+.numeros { background: var(--tinta); color: #fff; padding: 56px 0; }
+.numeros .wrap > p { color: rgba(255,255,255,.65); font-size: 14px; margin-bottom: 26px; }
+.numeros .wrap > p strong { color: #fff; }
+.grade-num { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.n { border: 1px solid rgba(255,255,255,.12); border-radius: var(--raio); padding: 22px; background: rgba(255,255,255,.03); }
+.n b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -1px; line-height: 1; color: #fff; }
+.n b span { color: #5FD3A2; }
+.n p { font-size: 14px; color: rgba(255,255,255,.72); margin-top: 10px; }
+
+/* CASE */
+.case { display: grid; grid-template-columns: .95fr 1.05fr; gap: 40px; margin-top: 36px; align-items: start; }
+.case-lista { display: flex; flex-direction: column; gap: 14px; }
+.peca { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px 20px; display: flex; gap: 14px; box-shadow: var(--sombra); }
+.peca .ico { width: 40px; height: 40px; border-radius: 11px; background: var(--verde-claro); color: var(--verde-escuro); display: grid; place-items: center; flex-shrink: 0; }
+.peca h3 { font-size: 15.5px; font-weight: 700; color: var(--tinta); }
+.peca p { font-size: 14px; color: var(--suave); margin-top: 3px; }
+.print { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 10px; box-shadow: var(--sombra); }
+.print img { border-radius: 10px; border: 1px solid var(--borda); }
+.print figcaption { font-size: 12.5px; color: var(--suave); padding: 10px 6px 4px; }
+.depo { margin-top: 18px; background: var(--branco); border: 1px solid var(--borda); border-left: 4px solid var(--verde); border-radius: var(--raio); padding: 22px 24px; box-shadow: var(--sombra); }
+.depo blockquote { font-size: 15.5px; color: var(--texto); line-height: 1.65; }
+.depo cite { display: block; font-style: normal; font-size: 13.5px; color: var(--suave); margin-top: 12px; }
+.depo cite strong { color: var(--tinta); }
+
+/* DEMOS */
+.demos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px; }
+.demo { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 10px; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.demo:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(14,27,43,.06), 0 14px 32px rgba(14,27,43,.10); }
+.demo .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--tinta); color: #fff; display: grid; place-items: center; }
+.demo h3 { font-size: 18px; font-weight: 700; color: var(--tinta); }
+.demo p { font-size: 14.5px; color: var(--suave); flex: 1; }
+.demo span { font-size: 14px; font-weight: 700; color: var(--verde); display: inline-flex; align-items: center; gap: 6px; }
+
+/* SERVIÇOS */
+.servicos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+.serv { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 22px; }
+.serv .ico { color: var(--verde); margin-bottom: 12px; }
+.serv h3 { font-size: 16px; font-weight: 700; color: var(--tinta); }
+.serv p { font-size: 14px; color: var(--suave); margin-top: 6px; }
+
+/* PROCESSO */
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; counter-reset: p; }
+.passo { position: relative; padding-top: 18px; border-top: 2px solid var(--borda); }
+.passo::before { counter-increment: p; content: counter(p, decimal-leading-zero); font-size: 13px; font-weight: 800; color: var(--verde); }
+.passo h3 { font-size: 16px; font-weight: 700; color: var(--tinta); margin-top: 6px; }
+.passo p { font-size: 14px; color: var(--suave); margin-top: 4px; }
+
+/* STACK */
+.stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.stack span { background: var(--branco); border: 1px solid var(--borda); border-radius: 99px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; color: var(--tinta-2); }
+
+/* CONTATO */
+.contato { background: var(--tinta); color: #fff; border-radius: 24px; padding: 48px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; }
+.contato h2 { color: #fff; }
+.contato .sub { color: rgba(255,255,255,.7); }
+.contato-acoes { display: flex; flex-direction: column; gap: 12px; }
+.contato .btn-linha { background: transparent; color: #fff; border-color: rgba(255,255,255,.25); justify-content: center; }
+.contato .btn-verde { justify-content: center; }
+footer { padding: 32px 0 40px; font-size: 13px; color: var(--suave); }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+
+/* PROJETOS */
+.projetos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 32px; }
+.proj { scroll-margin-top: 90px; background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 10px; }
+.proj.destaque { grid-column: 1 / -1; border-left: 4px solid var(--verde); }
+.proj-topo { display: flex; align-items: center; gap: 12px; }
+.proj-topo .ico { width: 42px; height: 42px; border-radius: 12px; background: var(--tinta); color: #fff; display: grid; place-items: center; flex-shrink: 0; }
+.proj h3 { font-size: 17px; font-weight: 700; color: var(--tinta); line-height: 1.25; }
+.proj .tipo { font-size: 12.5px; color: var(--suave); font-weight: 600; }
+.proj > p { font-size: 14.5px; color: var(--suave); }
+.proj ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--texto); }
+.proj li { padding-left: 18px; position: relative; }
+.proj li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--verde); }
+.proj.destaque ul { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.tags span { font-size: 12px; font-weight: 600; color: var(--verde-escuro); background: var(--verde-claro); border-radius: 99px; padding: 3px 10px; }
+.links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 6px; }
+.links a { font-size: 14px; font-weight: 700; color: var(--verde); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.links a:hover { color: var(--verde-escuro); }
+.links .priv { font-size: 13px; color: var(--suave); font-weight: 600; }
+
+/* TÉCNICO */
+.tecnico { background: var(--tinta); color: #fff; }
+.tecnico h2, .tecnico h3 { color: #fff; }
+.tecnico .sub { color: rgba(255,255,255,.7); }
+.tecnico .rotulo { color: #5FD3A2; }
+.fluxo { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 34px; position: relative; }
+.etapa { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: var(--raio); padding: 16px; position: relative; }
+.etapa:not(:last-child)::after { content: '→'; position: absolute; right: -11px; top: 50%; transform: translateY(-50%); color: #5FD3A2; font-weight: 800; font-size: 15px; z-index: 1; }
+.etapa b { display: block; font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: #5FD3A2; margin-bottom: 8px; }
+.etapa h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.etapa ul { list-style: none; font-size: 13px; color: rgba(255,255,255,.75); display: flex; flex-direction: column; gap: 4px; }
+.decisoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.dec { border-top: 2px solid rgba(95,211,162,.5); padding-top: 14px; }
+.dec h3 { font-size: 15.5px; font-weight: 700; }
+.dec p { font-size: 13.8px; color: rgba(255,255,255,.72); margin-top: 6px; }
+.stack-grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 30px; }
+.grupo { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: var(--raio); padding: 16px 18px; }
+.grupo h3 { font-size: 13px; letter-spacing: .8px; text-transform: uppercase; color: #5FD3A2; font-weight: 700; margin-bottom: 10px; }
+.grupo .stack { margin-top: 0; gap: 6px; }
+.grupo .stack span { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); color: #fff; font-size: 12.5px; padding: 5px 11px; }
+.tec-nota { margin-top: 26px; font-size: 13.5px; color: rgba(255,255,255,.6); }
+.hero-tec { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--azul); text-decoration: none; margin-top: 10px; }
+
+/* RESPONSIVO */
+@media (max-width: 960px) {
+  .hero .wrap, .case, .contato { grid-template-columns: 1fr; }
+  .celular { margin: 8px auto 0; }
+  .grade-num { grid-template-columns: repeat(2, 1fr); }
+  .servicos { grid-template-columns: 1fr 1fr; }
+  .passos { grid-template-columns: 1fr 1fr; }
+  .fluxo { grid-template-columns: 1fr 1fr; }
+  .etapa:not(:last-child)::after { display: none; }
+  .decisoes, .stack-grupos { grid-template-columns: 1fr 1fr; }
+  .nav-links a:not(.btn):not(.lang) { display: none; }
+}
+@media (max-width: 620px) {
+  .wrap { padding: 0 16px; }
+  .hero { padding: 36px 0 24px; }
+  section { padding: 52px 0; }
+  .demos, .servicos, .passos, .projetos, .fluxo, .decisoes, .stack-grupos, .proj.destaque ul { grid-template-columns: 1fr; }
+  .n b { font-size: 30px; }
+  .contato { padding: 30px 22px; border-radius: 18px; }
+  .hero-acoes .btn { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .m { animation: none; opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+/* IDIOMA + 3 DEMOS */
+.nav-links a.lang { font-size: 12.5px; font-weight: 700; color: var(--tinta); border: 1px solid var(--borda); border-radius: 8px; padding: 4px 9px; }
+.demos { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .demos { grid-template-columns: 1fr; } }
+footer a { color: var(--verde-escuro); }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-whats" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19.1L4 20z"/><path d="M9.2 8.8c.2 2.6 2.5 5 5.4 5.6l1.2-1.2-1.8-.9-.7.7c-1-.4-1.9-1.3-2.3-2.3l.7-.7-.9-1.8-1.6.6z"/></symbol>
+  <symbol id="i-robo" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-clipe" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7l8.2-8.2a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></symbol>
+  <symbol id="i-engrenagem" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.2l2.1 2.1M17.7 15.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 17.8l2.1-2.1M17.7 8.3l2.1-2.1"/></symbol>
+  <symbol id="i-site" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-codigo" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/></symbol>
+  <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.5M17.5 14a5 5 0 0 1 3 5"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#topo"><b>MH</b>Marcelo Heck</a>
+    <div class="nav-links">
+      <a href="#case">Case study</a>
+      <a href="#demos">Demos</a>
+      <a href="#projetos">Projects</a>
+      <a href="#tecnico">Architecture</a>
+      <a href="#servicos">Services</a>
+      <a href="#contato">Contact</a>
+      <a class="lang" href="../" hreflang="pt-BR" title="Ver em português">PT</a>
+      <a class="btn btn-verde" href="https://wa.me/5548999314665?text=Hi%20Marcelo%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="selo"><i></i>MH Soluções para Atendimento · Florianópolis, Brazil</span>
+      <h1>Customer service on WhatsApp that <em>runs on its own</em>, 24 hours a day.</h1>
+      <p class="lead">I'm Marcelo Heck. I build AI agents that answer patients and customers and pre-book appointments on WhatsApp, automated reminders that cut no-shows, and dashboards so the team can follow everything. Real projects, in production, with real numbers.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-verde" href="mailto:marcello.heck@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
+        <a class="btn btn-linha" href="#case">See the real case <svg class="ic"><use href="#i-seta"/></svg></a>
+      </div>
+      <p class="hero-nota">Based in Brazil, working 100% remotely. Open to contract projects and remote roles in AI automation and operations.</p>
+      <a class="hero-tec" href="#tecnico"><svg class="ic"><use href="#i-codigo"/></svg>Hiring manager or recruiter? See the architecture and stack</a>
+    </div>
+
+    <div class="celular" aria-label="Sample conversation with the agent (translated from Portuguese)">
+      <div class="tela">
+        <div class="tela-topo">
+          <span class="av"><svg class="ic"><use href="#i-coracao"/></svg></span>
+          <div><strong>Clinic (example)</strong><span>online · translated from Portuguese</span></div>
+        </div>
+        <div class="msgs">
+          <div class="m p" style="animation-delay:.2s">Hi, good evening! I'd like to book an appointment<small>22:41</small></div>
+          <div class="m a" style="animation-delay:.9s">Hello! This is the Clinic. How can we help? Reply with the number:
+1. Consultation
+2. Medical test
+3. Reschedule
+4. Cancel<small>22:41</small></div>
+          <div class="m p" style="animation-delay:1.6s">1<small>22:42</small></div>
+          <div class="m a" style="animation-delay:2.3s">Could you tell me your full name?<small>22:42</small></div>
+          <div class="m p" style="animation-delay:3s">📎 blood_test.pdf<small>22:43</small></div>
+          <div class="m a" style="animation-delay:3.7s">We got your file, thank you! Our team will review it and get back to you here.<small>22:43</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="numeros">
+  <div class="wrap">
+    <p><strong>Case study: Cardiocenter Clinic</strong> (Florianópolis, Brazil) · real data from the production database, July to December 2026</p>
+    <div class="grade-num">
+      <div class="n"><b class="num">3,700<span>+</span></b><p>patients served by the agent on WhatsApp</p></div>
+      <div class="n"><b class="num">84<span>%</span></b><p>of patients replied to the automated reminder</p></div>
+      <div class="n"><b class="num">600<span>+</span></b><p>patients served outside the clinic's opening hours</p></div>
+      <div class="n"><b class="num">125<span>+</span></b><p>reschedules and cancellations notified in advance instead of a no-show</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="case">
+  <div class="wrap">
+    <div class="rotulo">Real case study</div>
+    <h2>Cardiocenter Clinic: from an overloaded front desk to a service that never stops.</h2>
+    <p class="sub">The clinic received hundreds of messages a week, including at night and on weekends, and lost time slots to patients who didn't show up without notice. I built and maintain the whole system, which has been in production since July 2026.</p>
+
+    <div class="case">
+      <div class="case-lista">
+        <div class="peca"><span class="ico"><svg class="ic"><use href="#i-robo"/></svg></span><div><h3>AI agent on WhatsApp</h3><p>Answers questions about prices, test preparation and health insurance plans, and runs the full pre-booking: doctor, insurance, tests and preferred day. The front desk receives everything ready.</p></div></div>
+        <div class="peca"><span class="ico"><svg class="ic"><use href="#i-sino"/></svg></span><div><h3>Appointment reminders via the official API</h3><p>Tomorrow's schedule is read automatically. The patient confirms, reschedules or cancels with one tap, and the answer shows up for the team right away.</p></div></div>
+        <div class="peca"><span class="ico"><svg class="ic"><use href="#i-painel"/></svg></span><div><h3>Front-desk panel</h3><p>Booking cards, confirmations, the full conversation with each patient and an individual login for every staff member.</p></div></div>
+        <div class="peca"><span class="ico"><svg class="ic"><use href="#i-clipe"/></svg></span><div><h3>Files over WhatsApp</h3><p>PDFs, photos and voice notes sent by patients arrive in the panel with buttons to open, print and download.</p></div></div>
+        <div class="peca"><span class="ico"><svg class="ic"><use href="#i-site"/></svg></span><div><h3>Now starting: telemedicine pilot</h3><p>Video consultations scheduled, reminded and paid through WhatsApp, reusing the same agenda, reminder pipeline and official API already in production.</p></div></div>
+      </div>
+      <div>
+        <figure class="print">
+          <img src="../img/dashboard.jpg" alt="Agent performance dashboard showing conversations, questions answered, front-desk response time and waiting queue" loading="lazy">
+          <figcaption>Performance dashboard built for the clinic (sample data, no patient information). Interface in Portuguese.</figcaption>
+        </figure>
+        <div class="depo">
+          <blockquote>“Above all, we highlight Marcelo's availability, attention and commitment in listening to our needs and finding solutions so the system fits the reality and demands of our clinic better and better. We recommend his services with confidence and satisfaction!”</blockquote>
+          <cite><strong>Cardiocenter Clinic</strong> · Florianópolis, Brazil · testimonial from October 2026 (translated from Portuguese)</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demos" style="padding-top:0">
+  <div class="wrap">
+    <div class="rotulo">Try it now</div>
+    <h2>Demos you can open on your phone.</h2>
+    <p class="sub">Demo versions for fictional businesses. The interfaces are in Portuguese, as they were built for Brazilian clients.</p>
+    <div class="demos">
+      <a class="demo" href="https://marcelloheck-arch.github.io/SeuNegocio/" target="_blank" rel="noopener">
+        <span class="ico"><svg class="ic"><use href="#i-robo"/></svg></span>
+        <h3>Text customer-service agent</h3>
+        <p>Answers, clears up questions and routes requests, just as it would on your company's WhatsApp.</p>
+        <span>Open demo <svg class="ic"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="demo" href="https://marcelloheck-arch.github.io/AtendePorvoz/" target="_blank" rel="noopener">
+        <span class="ico"><svg class="ic"><use href="#i-mic"/></svg></span>
+        <h3>Agent that replies by voice</h3>
+        <p>You speak or type, and the agent always replies in audio. Ideal for people who prefer listening to reading.</p>
+        <span>Open demo <svg class="ic"><use href="#i-seta"/></svg></span>
+      </a>
+      <a class="demo" href="https://marcelloheck-arch.github.io/reguadecobranca/" target="_blank" rel="noopener">
+        <span class="ico"><svg class="ic"><use href="#i-sino"/></svg></span>
+        <h3>Payment reminder flow on WhatsApp (schools)</h3>
+        <p>Automated sequence of tuition reminders before and after the due date, with the parent's replies handled automatically.</p>
+        <span>Open demo <svg class="ic"><use href="#i-seta"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="rotulo">Projects</div>
+    <h2>What I've built, from back end to screen.</h2>
+    <p class="sub">Everything below was designed, developed and is maintained by me. The source code is not public: to protect my work and my clients' data, I walk through the code and architecture on a call. The demos are open for you to try.</p>
+    <div class="projetos">
+
+      <article class="proj destaque" id="cardiocenter">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-robo"/></svg></span><div><h3>Cardiocenter Clinic patient-service platform</h3><span class="tipo">Back end · in production since Jul 2026 · 3,700+ patients served</span></div></div>
+        <p>AI agent on WhatsApp, appointment reminders through Meta's official API, front-desk panel and dashboard, integrated into a single system. It is the core of the case study above, now being extended to a telemedicine pilot.</p>
+        <ul>
+          <li>Main n8n workflow with 100+ nodes: intake, normalization, message batching, human handoff, AI and output</li>
+          <li>Hybrid architecture: a state machine in code drives the critical pre-booking steps and the AI handles free conversation</li>
+          <li>LLM via OpenRouter with automatic fallback model and an output filter against internal data leaks</li>
+          <li>Each request validated against every doctor's real schedule before it reaches the front desk</li>
+          <li>Human handoff: the agent goes silent when staff take over, reply from the panel or the patient asks for a person</li>
+          <li>Reminders: schedule spreadsheet on Google Drive → deduplicated queue in PostgreSQL → Meta template with buttons → replies handled across 19 scenarios</li>
+          <li>Files (PDF, photo, audio) and quoted messages carried through to the panel</li>
+          <li>WhatsApp provider migration (Evolution → Uazapi) generated by script, with automated tests</li>
+        </ul>
+        <div class="tags"><span>n8n</span><span>JavaScript</span><span>PostgreSQL</span><span>SQL</span><span>LLM / OpenRouter</span><span>WhatsApp Cloud API</span><span>Evolution API</span><span>Uazapi</span><span>Google Drive API</span><span>Python</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span><a href="#tecnico">See the architecture <svg class="ic"><use href="#i-seta"/></svg></a></div>
+      </article>
+
+      <article class="proj" id="painel">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-painel"/></svg></span><div><h3>Front-desk panel</h3><span class="tipo">Front end · vanilla JavaScript SPA</span></div></div>
+        <p>A single screen the clinic team uses all day: requests, confirmations and the full conversation with each patient.</p>
+        <ul>
+          <li>Real-time cards, take over and close conversations, chat that sends through WhatsApp</li>
+          <li>Clickable quoted message that jumps to the original</li>
+          <li>Individual session-based login (v2) and access roles</li>
+          <li>Document card to open, print and download patient files</li>
+        </ul>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>REST / webhooks</span><span>GitHub Pages</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+      <article class="proj" id="dashboard">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-grafico"/></svg></span><div><h3>Performance dashboard</h3><span class="tipo">Front end + SQL · Chart.js</span></div></div>
+        <p>Management view of patient service, fed by SQL queries on the agent's database through an n8n webhook.</p>
+        <ul>
+          <li>Questions answered with no human involvement and staff time saved</li>
+          <li>Time until the front desk takes over (SLA) and real-time waiting queue</li>
+          <li>Peak hours, request types and insurance-plan ranking</li>
+          <li>Date-range filter and code-based access</li>
+        </ul>
+        <div class="tags"><span>Chart.js</span><span>JavaScript</span><span>PostgreSQL</span><span>SQL</span><span>n8n</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span><a href="#case">See image in the case study <svg class="ic"><use href="#i-seta"/></svg></a></div>
+      </article>
+
+      <article class="proj" id="paineis-teste">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-engrenagem"/></svg></span><div><h3>Testing and staging panels</h3><span class="tipo">Internal tools · separate environment</span></div></div>
+        <p>Every change goes through a test environment before it reaches the clinic, with its own WhatsApp number and screens.</p>
+        <ul>
+          <li>Test Panel: follows the conversations of the test number, with token access</li>
+          <li>File test: validates sending and receiving PDF, photo and audio through the panel</li>
+          <li>Panel v2 with individual login, published in parallel before the switchover</li>
+          <li>Test workflow mirrored from production, generated by script</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>n8n</span><span>Uazapi</span><span>Testing</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+      <article class="proj" id="portal-parceiros">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><h3>MH Partner Portal</h3><span class="tipo">Full stack · installable PWA</span></div></div>
+        <p>System for my referral program: partners refer companies, follow each stage and see the bonus they will receive.</p>
+        <ul>
+          <li>Invite-only access, temporary password with mandatory change and terms acceptance</li>
+          <li>Partner dashboard and admin area, with commission plans</li>
+          <li>Custom API on n8n + PostgreSQL; the page only holds the interface</li>
+          <li>Installable on mobile (manifest and icons)</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>PWA</span><span>n8n</span><span>PostgreSQL</span><span>Authentication</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span><a href="https://marcelloheck-arch.github.io/portal-parceiros-mh/" target="_blank" rel="noopener">Open (invite only) <svg class="ic"><use href="#i-seta"/></svg></a></div>
+      </article>
+
+      <article class="proj" id="bot-multiempresa">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-whats"/></svg></span><div><h3>Multi-tenant WhatsApp bot</h3><span class="tipo">Back end · Node.js + TypeScript · 2025</span></div></div>
+        <p>Customer-service bot built for SJPREV (São José municipal pension fund) and later refactored to serve several companies and public agencies from the same codebase.</p>
+        <ul>
+          <li>Multi-tenant by configuration: each company has a JSON file with messages, menus, required documents, destination emails and API</li>
+          <li>Layered architecture (controllers, services, models, utils) with dependency injection and a per-session state machine</li>
+          <li>Case lookup by CPF (Brazilian taxpayer ID) through an external API and scheduling with a generated protocol number</li>
+          <li>CPF and phone validation, rate limiting, encryption of sensitive data, Winston logging and email alerts to the team</li>
+          <li>Documentation for deployment, WhatsApp authentication and scalability</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>Node.js</span><span>Express</span><span>whatsapp-web.js</span><span>REST</span><span>Nodemailer</span><span>Jest</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+      <article class="proj" id="dorven">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-site"/></svg></span><div><h3>Dorven: conversion landing page</h3><span class="tipo">Front end · Next.js + React + TypeScript</span></div></div>
+        <p>Landing page for clinics with a single goal: generate demo requests through WhatsApp.</p>
+        <ul>
+          <li>Next.js (App Router), React 19, TypeScript and Tailwind CSS v4, ready for Vercel</li>
+          <li>Content separated from components: all copy lives in typed files, one per section</li>
+          <li>Reusable components (Radix UI), Framer Motion animations and a chat mockup built in code</li>
+          <li>SEO in code: sitemap, robots and a dynamically generated Open Graph image</li>
+        </ul>
+        <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Framer Motion</span><span>Vercel</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+      <article class="proj" id="demo-voz">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-mic"/></svg></span><div><h3>Demo: agent that replies by voice</h3><span class="tipo">Front end · Web Speech API</span></div></div>
+        <p>The user speaks or types and the agent always replies in audio, right in the browser, with nothing to install.</p>
+        <ul>
+          <li>Speech recognition (SpeechRecognition) and speech synthesis (speechSynthesis)</li>
+          <li>Service flow driven by configurable menus</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>Web Speech API</span><span>HTML</span><span>CSS</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span><a href="https://marcelloheck-arch.github.io/AtendePorvoz/" target="_blank" rel="noopener">Open demo <svg class="ic"><use href="#i-seta"/></svg></a></div>
+      </article>
+
+      <article class="proj" id="demo-texto">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-robo"/></svg></span><div><h3>Demo: text customer-service agent</h3><span class="tipo">Front end · WhatsApp simulation</span></div></div>
+        <p>Demo for a fictional business that reproduces an agent's service on WhatsApp, used in sales presentations.</p>
+        <ul>
+          <li>Responsive chat interface, designed for mobile</li>
+          <li>Menus and replies configured through a config object</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span><a href="https://marcelloheck-arch.github.io/SeuNegocio/" target="_blank" rel="noopener">Open demo <svg class="ic"><use href="#i-seta"/></svg></a></div>
+      </article>
+
+      <article class="proj" id="dominio-legal">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-site"/></svg></span><div><h3>Domain, legal pages and presentation video</h3><span class="tipo">Infrastructure and content</span></div></div>
+        <p>Supporting pieces to put the systems into production and present them.</p>
+        <ul>
+          <li>Custom domain plus privacy policy and terms to publish the Google OAuth app and verify the business with Meta</li>
+          <li>Agent presentation video generated by code (animated HTML rendered with Playwright)</li>
+          <li>This portfolio, with link previews (Open Graph), responsive layout and English version</li>
+        </ul>
+        <div class="tags"><span>DNS / GitHub Pages</span><span>Google OAuth</span><span>Playwright</span><span>Node.js</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+      <article class="proj" id="python">
+        <div class="proj-topo"><span class="ico"><svg class="ic"><use href="#i-codigo"/></svg></span><div><h3>Python automations (2025)</h3><span class="tipo">Earlier projects · productivity tools</span></div></div>
+        <p>Where I started: scripts and apps that take manual work out of administrative and finance routines.</p>
+        <ul>
+          <li>Statement reconciler: compares bank statements and highlights mismatches</li>
+          <li>PDF merger: combines several PDF files into a single document</li>
+          <li>Pricing calculator for companies under Brazil's Simples Nacional tax regime</li>
+          <li>Question-and-answer game for memorization</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Excel / BI</span><span>PDF</span><span>Power Automate</span></div>
+        <div class="links"><span class="priv"><svg class="ic" style="width:16px;height:16px;vertical-align:-3px"><use href="#i-cadeado"/></svg> Code shown on request</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="tecnico" class="tecnico">
+  <div class="wrap">
+    <div class="rotulo">Architecture</div>
+    <h2>Behind the screens: how the clinic's system works.</h2>
+    <p class="sub">The path of a patient's message, from WhatsApp to the team. Each layer is designed so the AI helps without ever being left alone with the decisions that matter.</p>
+
+    <div class="fluxo">
+      <div class="etapa"><b>1 · Channels</b><h3>WhatsApp</h3><ul><li>Evolution API and Uazapi (service number)</li><li>Meta's official API via BSP (reminders)</li><li>Inbound webhooks</li></ul></div>
+      <div class="etapa"><b>2 · Orchestration</b><h3>n8n</h3><ul><li>Normalizes text, media, quotes and hidden numbers</li><li>Batches consecutive messages</li><li>Checks human handoff and opening hours</li></ul></div>
+      <div class="etapa"><b>3 · Decision</b><h3>State + AI</h3><ul><li>State machine in code</li><li>LLM with a ~20k-token prompt and fallback model</li><li>Output filter and parser</li></ul></div>
+      <div class="etapa"><b>4 · Data</b><h3>PostgreSQL</h3><ul><li>Requests, history, conversation state</li><li>Idempotent reminder queue</li><li>Users, sessions and audit trail</li></ul></div>
+      <div class="etapa"><b>5 · Interfaces</b><h3>Panel and dashboard</h3><ul><li>SPA on GitHub Pages</li><li>Webhook API with sessions</li><li>Real-time chat and files</li></ul></div>
+    </div>
+
+    <div class="decisoes">
+      <div class="dec"><h3>AI on rails</h3><p>Name, date of birth, CPF, doctor lists and closing the request are handled by deterministic code. The AI drives the free conversation. This removed repetitions and made-up answers that the model alone could not fix.</p></div>
+      <div class="dec"><h3>Reliable human handoff</h3><p>The agent stays silent when the front desk takes over, replies from the panel, or when the patient asks for a person. In that case it opens an urgent card and ends the flow.</p></div>
+      <div class="dec"><h3>Real authentication</h3><p>Passwords with bcrypt (pgcrypto), a 32-byte opaque session token stored only as a SHA-256 hash, expiry, lockout after 5 attempts, roles and an audit trail.</p></div>
+      <div class="dec"><h3>Workflows as code</h3><p>Python scripts read the production workflow and generate variants (for example, the version for another WhatsApp provider), with automatic checks of connections and syntax.</p></div>
+      <div class="dec"><h3>Tests before production</h3><p>Node code executed in Node.js with simulated data, hundreds of regression combinations per change, SQL tested on a local Postgres and a separate WhatsApp number for testing.</p></div>
+      <div class="dec"><h3>Operations and documentation</h3><p>Incident reports, deployment and rollback guides for every change, and recorded decisions. Ready for multiple clients (<code style="font-size:12px">clinica_id</code>) and built with LGPD (Brazil's data protection law) in mind.</p></div>
+    </div>
+
+    <div class="stack-grupos" aria-label="Technologies">
+      <div class="grupo"><h3>Automation and back end</h3><div class="stack"><span>n8n</span><span>Node.js</span><span>TypeScript</span><span>Express</span><span>Python</span><span>REST / webhooks</span></div></div>
+      <div class="grupo"><h3>Artificial intelligence</h3><div class="stack"><span>LLMs (Gemini, GPT)</span><span>OpenRouter</span><span>Prompt engineering</span><span>Tool-using agents</span></div></div>
+      <div class="grupo"><h3>Messaging</h3><div class="stack"><span>WhatsApp Cloud API</span><span>Evolution API</span><span>Uazapi</span><span>whatsapp-web.js</span><span>Templates and buttons</span></div></div>
+      <div class="grupo"><h3>Data</h3><div class="stack"><span>PostgreSQL</span><span>Advanced SQL (CTE, upsert, triggers)</span><span>pgcrypto</span><span>Google Drive / spreadsheets</span></div></div>
+      <div class="grupo"><h3>Front end</h3><div class="stack"><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Chart.js</span><span>PWA</span><span>Web Speech API</span></div></div>
+      <div class="grupo"><h3>Tools</h3><div class="stack"><span>Git and GitHub</span><span>GitHub Pages</span><span>Vercel</span><span>Jest</span><span>Playwright</span><span>OAuth 2.0</span><span>Cloud / VPS</span></div></div>
+    </div>
+    <p class="tec-nota">Want to see some of the code or talk about the architecture? I can walk you through it on a call, without exposing any client data.</p>
+  </div>
+</section>
+
+<section id="servicos" style="background:var(--branco);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)">
+  <div class="wrap">
+    <div class="rotulo">What I do</div>
+    <h2>Tailored solutions to serve customers better and do less manual work.</h2>
+    <div class="servicos">
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-robo"/></svg></div><h3>AI agents on WhatsApp</h3><p>24/7 service, pre-booking, request triage and handoff to the team at the right moment.</p></div>
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-sino"/></svg></div><h3>Reminders and confirmations</h3><p>Automated messages from your schedule, with confirm, reschedule and cancel in one tap.</p></div>
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-painel"/></svg></div><h3>Team panels</h3><p>One screen with requests, conversations and status, with a login for each team member.</p></div>
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-grafico"/></svg></div><h3>Results dashboards</h3><p>Conversations, peak hours, response time and waiting queue, updated in real time.</p></div>
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-engrenagem"/></svg></div><h3>Automations and integrations</h3><p>Spreadsheets, Google Drive, PDFs, APIs and systems talking to each other, with no copy and paste.</p></div>
+      <div class="serv"><div class="ico"><svg class="ic"><use href="#i-site"/></svg></div><h3>Pages and websites</h3><p>Fast, responsive pages to present a service, capture leads or serve partners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rotulo">How I work</div>
+    <h2>From first contact to a running system, with close follow-up.</h2>
+    <div class="passos">
+      <div class="passo"><h3>Discovery</h3><p>I learn how your service works today and where the bottlenecks are.</p></div>
+      <div class="passo"><h3>Design</h3><p>I map the flow with you: what the agent answers and what goes to the team.</p></div>
+      <div class="passo"><h3>Testing and rollout</h3><p>I test everything on a separate number before switching on the real service.</p></div>
+      <div class="passo"><h3>Ongoing support</h3><p>I adjust the system as your business routine changes. Continuous support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" style="padding-top:8px">
+  <div class="wrap">
+    <div class="contato">
+      <div>
+        <h2>Let's talk about your project or role?</h2>
+        <p class="sub">Tell me what you're building or what takes up most of your team's time. I reply personally.</p>
+      </div>
+      <div class="contato-acoes">
+        <a class="btn btn-verde" href="mailto:marcello.heck@gmail.com"><svg class="ic"><use href="#i-mail"/></svg>marcello.heck@gmail.com</a>
+        <a class="btn btn-linha" href="https://www.linkedin.com/in/marcelo-heck" target="_blank" rel="noopener"><svg class="ic"><use href="#i-in"/></svg>LinkedIn</a>
+        <a class="btn btn-linha" href="https://wa.me/5548999314665?text=Hi%20Marcelo%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20talk." target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>WhatsApp +55 48 99931-4665</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Marcelo Heck · MH Soluções para Atendimento · CNPJ 68.796.612/0001-76</span>
+    <span>Florianópolis, Brazil · <a href="../" hreflang="pt-BR">Versão em português</a></span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('rolou', scrollY > 8), { passive: true });
+</script>
+<script>
+// Direct link to a project (?p=dorven or #dorven): re-scroll after fonts and images load.
+(function(){
+  var id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('p') || '';
+  if (!id || !document.getElementById(id)) return;
+  function ir(){ var el = document.getElementById(id); if (el) el.scrollIntoView({block:'start'}); }
+  window.addEventListener('load', function(){ ir(); setTimeout(ir, 400); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ir);
+})();
+</script>
+</body>
+</html>
