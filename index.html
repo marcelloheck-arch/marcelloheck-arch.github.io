@@ -16,6 +16,8 @@
 <meta name="twitter:image" content="https://marcelloheck-arch.github.io/img/og-portfolio.png">
 <meta property="og:url" content="https://marcelloheck-arch.github.io/">
 <link rel="canonical" href="https://marcelloheck-arch.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://marcelloheck-arch.github.io/">
+<link rel="alternate" hreflang="en" href="https://marcelloheck-arch.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -198,6 +200,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .tec-nota { margin-top: 26px; font-size: 13.5px; color: rgba(255,255,255,.6); }
 .hero-tec { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--azul); text-decoration: none; margin-top: 10px; }
 
+.nav-links a.lang { font-size: 12.5px; font-weight: 700; color: var(--tinta); border: 1px solid var(--borda); border-radius: 8px; padding: 4px 9px; }
+
 /* RESPONSIVO */
 @media (max-width: 960px) {
   .hero .wrap, .case, .contato { grid-template-columns: 1fr; }
@@ -208,7 +212,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .fluxo { grid-template-columns: 1fr 1fr; }
   .etapa:not(:last-child)::after { display: none; }
   .decisoes, .stack-grupos { grid-template-columns: 1fr 1fr; }
-  .nav-links a:not(.btn) { display: none; }
+  .nav-links a:not(.btn):not(.lang) { display: none; }
 }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
@@ -254,6 +258,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <a href="#tecnico">Parte técnica</a>
       <a href="#servicos">Serviços</a>
       <a href="#contato">Contato</a>
+      <a class="lang" href="en/" hreflang="en" title="English version">EN</a>
       <a class="btn btn-verde" href="https://wa.me/5548999314665?text=Ol%C3%A1%20Marcelo%2C%20vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>Conversar</a>
     </div>
   </div>
